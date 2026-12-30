@@ -32,7 +32,7 @@ export default async function Join({ searchParams }: { searchParams: Promise<{ e
         <BirthdayField />
         <input name="phone" placeholder="التيليفون (اختياري)" type="tel" maxLength={20} autoComplete="tel" />
         <p className="muted" style={{ fontSize: 12, margin: "2px 0 14px" }}>
-          التيليفون وتاريخ الازدياد اختياريين: كيعاونونا نرجعو ليك الطوابع ونصيفطو ليك هدية فعيد ميلادك 🎁
+          التيليفون وتاريخ الازدياد اختياريين: كيعاونونا نرجعو ليك الطوابع  🎁
         </p>
         <button type="submit">عطيني الكارط ديالي</button>
       </form>
