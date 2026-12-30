@@ -8,60 +8,18 @@ export const runtime = "nodejs";
 // is locked for LOCK. Counters live in the `login_attempts` table (Supabase), the
 // only reliable shared storage in serverless (an in-memory variable would not
 // survive between requests).
-const MAX_TRIES = 5;
-const WINDOW_MS = 15 * 60_000; // counting window: 15 min
-const LOCK_MS = 15 * 60_000; // lock duration: 15 min
-
 function clientIp(req: NextRequest): string {
   const fwd = req.headers.get("x-forwarded-for");
   if (fwd) return fwd.split(",")[0].trim();
   return req.headers.get("x-real-ip") || "unknown";
 }
 
-// IP actuellement bloquée ? (trop d'essais ratés récemment)
-async function isLocked(ip: string): Promise<boolean> {
-  try {
-    const db = supabaseAdmin();
-    const { data } = await db
-      .from("login_attempts")
-      .select("locked_until")
-      .eq("ip", ip)
-      .single();
-    if (!data?.locked_until) return false;
-    return new Date(data.locked_until).getTime() > Date.now();
-  } catch {
-    return false; // table absente / erreur → on ne bloque pas (fail-open)
-  }
-}
-
-// Enregistre un essai raté ; pose un blocage si le seuil est atteint.
-async function recordFailure(ip: string): Promise<void> {
-  try {
-    const db = supabaseAdmin();
-    const now = Date.now();
-    const { data } = await db
-      .from("login_attempts")
-      .select("count,first_at")
-      .eq("ip", ip)
-      .single();
-
-    let count = 1;
-    let firstAt = new Date(now).toISOString();
-    if (data) {
-      // toujours dans la fenêtre → on incrémente ; sinon on repart de zéro
-      if (now - new Date(data.first_at).getTime() < WINDOW_MS) {
-        count = (data.count ?? 0) + 1;
-        firstAt = data.first_at;
-      }
-    }
-    const lockedUntil = count >= MAX_TRIES ? new Date(now + LOCK_MS).toISOString() : null;
-
-    await db
-      .from("login_attempts")
-      .upsert({ ip, count, first_at: firstAt, locked_until: lockedUntil });
-  } catch {
-    /* table absente / erreur → pas de comptage (fail-open) */
-  }
+// Counts this attempt BEFORE the PIN is checked, so parallel requests cannot
+// slip past the limit. Refuses on a database error.
+async function mayTry(ip: string): Promise<boolean> {
+  const { data, error } = await supabaseAdmin().rpc("register_login_attempt", { p_ip: ip });
+  if (error) console.error("[LOGIN] limit check failed", error.message);
+  return data === true;
 }
 
 // Connexion réussie → on efface le compteur de l'IP.
@@ -85,7 +43,7 @@ export async function POST(req: NextRequest) {
   const ip = clientIp(req);
 
   // Trop d'essais ratés récents → on refuse, même si le PIN est bon.
-  if (await isLocked(ip)) {
+  if (!(await mayTry(ip))) {
     const url = new URL("/login", req.url);
     url.searchParams.set("error", "locked");
     url.searchParams.set("next", safeNext);
@@ -105,7 +63,6 @@ export async function POST(req: NextRequest) {
   }
 
   if (!isAdmin && !staff) {
-    await recordFailure(ip);
     const url = new URL("/login", req.url);
     url.searchParams.set("error", "1");
     url.searchParams.set("next", safeNext);
@@ -113,6 +70,7 @@ export async function POST(req: NextRequest) {
   }
 
   if (isAdmin) await clearAttempts(ip);
+  else await supabaseAdmin().rpc("forgive_login_attempt", { p_ip: ip });
   const res = NextResponse.redirect(new URL(safeNext, req.url), 303);
   // The cookie holds an HMAC of the PIN, never the PIN itself.
   res.cookies.set("mpin", staff ? await staffSession(staff.id, staff.pin_hash) : await merchantSession(expected!), {
