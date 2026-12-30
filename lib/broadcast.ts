@@ -1,5 +1,6 @@
 import { supabaseAdmin } from "./supabase";
 import { pushPassUpdate } from "./apns";
+import { notifyMember } from "./googleWallet";
 import { getSettings } from "./settings";
 import { cycle, rewardsAvailable } from "./loyalty";
 
@@ -12,7 +13,7 @@ export const SEGMENT_LABELS: Record<Segment, string> = {
   near: "Close to a reward (≤2 left)",
 };
 
-type Row = { id: string; push_token: string | null; points: number | null; created_at: string };
+type Row = { id: string; push_token: string | null; google_object_id: string | null; points: number | null; created_at: string };
 
 // Sélectionne les membres cibles d'un segment (uniquement ceux avec une carte active).
 export async function targets(segment: Segment): Promise<Row[]> {
@@ -20,9 +21,9 @@ export async function targets(segment: Segment): Promise<Row[]> {
   const { goal } = await getSettings();
   const { data } = await db
     .from("members")
-    .select("id,push_token,points,created_at,registered_at")
-    .not("push_token", "is", null);
-  let rows = (data ?? []).filter((m) => m.registered_at) as Row[];
+    .select("id,push_token,google_object_id,points,created_at,registered_at")
+    .or("push_token.not.is.null,google_object_id.not.is.null");
+  let rows = (data ?? []).filter((m) => m.google_object_id || (m.push_token && m.registered_at)) as Row[];
 
   if (segment === "reward") {
     rows = rows.filter((m) => rewardsAvailable(m.points ?? 0, goal) > 0);
@@ -69,7 +70,7 @@ export async function countTargets(segment: Segment): Promise<number> {
 // "Offre du moment" existe en permanence sur la carte, donc ce changement de
 // valeur déclenche une notif lock-screen FIABLE. Seuls les clients ciblés sont
 // touchés (aucune fuite vers les autres).
-export async function broadcast(message: string, segment: Segment): Promise<number> {
+export async function broadcast(message: string, segment: Segment, base: string): Promise<number> {
   const db = supabaseAdmin();
   const msg = message.trim().slice(0, 120);
   if (!msg) return 0;
@@ -104,6 +105,16 @@ export async function broadcast(message: string, segment: Segment): Promise<numb
       if (s === 200) sent++;
       // 410 = Unregistered, 400 = BadDeviceToken → token définitivement invalide
       else if (s === 410 || s === 400) deadIds.push(slice[j].id);
+    });
+  }
+
+  // Google Wallet cards (a member with both cards is counted once).
+  const google = rows.filter((r) => r.google_object_id);
+  for (let i = 0; i < google.length; i += BATCH) {
+    const slice = google.slice(i, i + BATCH);
+    const res = await Promise.all(slice.map((r) => notifyMember(r.id, msg, base).catch(() => false)));
+    res.forEach((ok, j) => {
+      if (ok && !slice[j].push_token) sent++;
     });
   }
 

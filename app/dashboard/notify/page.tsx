@@ -21,7 +21,7 @@ export default async function Notify({ searchParams }: { searchParams: Promise<{
   return (
     <div className="content-narrow">
       <div className="page-head">
-        <div><div className="page-title">Notifications</div><div className="page-sub">Lock-screen push to every targeted Apple Wallet card — free and instant. Google Wallet cards show the message on their next update.</div></div>
+        <div><div className="page-title">Notifications</div><div className="page-sub">Sends a notification to every targeted Apple Wallet and Google Wallet card. Google allows 3 notifications per card per day.</div></div>
       </div>
 
       {sent != null && <div className="note ok">✅ Notification sent to {sent} card{Number(sent) === 1 ? "" : "s"}.</div>}

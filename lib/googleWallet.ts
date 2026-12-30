@@ -119,6 +119,7 @@ export interface WalletClient {
     get(p: Res): Promise<unknown>;
     insert(p: Body<LoyaltyObject>): Promise<unknown>;
     patch(p: PatchBody<LoyaltyObject>): Promise<unknown>;
+    addmessage(p: Res & Body<walletobjects_v1.Schema$AddMessageRequest>): Promise<unknown>;
   };
 }
 
@@ -402,6 +403,30 @@ export async function refreshClass(base: string): Promise<boolean> {
     return true;
   } catch (err) {
     log("class refresh failed:", describe(err));
+    return false;
+  }
+}
+
+// Broadcast to one saved Google card: refresh its content, then add a message
+// that raises a phone notification (Google allows 3 per card per 24 h; past
+// that the message is added silently). Returns true when a phone was notified.
+export async function notifyMember(id: string, message: string, base: string): Promise<boolean> {
+  const cfg = googleWalletConfig();
+  if (!cfg || (await syncMember(id, base)) !== "patched") return false;
+  const resourceId = objectId(cfg, id);
+  const add = (messageType: string) =>
+    client(cfg).loyaltyobject.addmessage({
+      resourceId,
+      requestBody: {
+        message: { id: `n${Date.now()}`, header: "BOARD GAME EL JADIDA", body: message, messageType },
+      },
+    });
+  try {
+    await add("TEXT_AND_NOTIFY");
+    return true;
+  } catch (err) {
+    log(`notify ${id} failed:`, describe(err));
+    await add("TEXT").catch(() => {});
     return false;
   }
 }

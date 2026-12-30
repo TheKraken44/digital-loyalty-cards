@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { broadcast, type Segment } from "@/lib/broadcast";
+import { baseUrl } from "@/lib/url";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
@@ -10,7 +11,7 @@ export async function POST(req: NextRequest) {
   const message = String(form.get("message") || "");
   const segment = String(form.get("segment") || "all") as Segment;
 
-  const sent = await broadcast(message, segment);
+  const sent = await broadcast(message, segment, await baseUrl());
 
   return NextResponse.redirect(new URL(`/dashboard/notify?sent=${sent}`, req.url), 303);
 }
