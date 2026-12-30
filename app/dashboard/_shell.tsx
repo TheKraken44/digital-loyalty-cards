@@ -69,10 +69,11 @@ const TABS = [
   { href: "/dashboard/members", label: "Members", icon: ICON.users },
   { href: "/dashboard/notify", label: "Notifications", icon: ICON.bell },
   { href: "/dashboard/stats", label: "Statistics", icon: ICON.chart },
+  { href: "/dashboard/staff", label: "Staff", icon: ICON.users },
   { href: "/dashboard/settings", label: "Settings", icon: ICON.gear },
 ];
 
-export default function AppShell({ children, shopName }: { children: React.ReactNode; shopName: string }) {
+export default function AppShell({ children, shopName, isAdmin }: { children: React.ReactNode; shopName: string; isAdmin: boolean }) {
   const path = usePathname();
 
   return (
@@ -85,7 +86,7 @@ export default function AppShell({ children, shopName }: { children: React.React
         </div>
 
         <nav className="side-nav">
-          {TABS.map((t) => {
+          {TABS.filter((t) => isAdmin || t.href === "/dashboard/members").map((t) => {
             const active = t.href === "/dashboard" ? path === t.href : path.startsWith(t.href);
             return (
               <Link key={t.href} href={t.href} className={`side-link ${active ? "active" : ""}`} title={t.label}>

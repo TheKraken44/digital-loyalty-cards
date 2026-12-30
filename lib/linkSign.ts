@@ -59,3 +59,14 @@ export async function verifyMerchantSession(cookie: string | null | undefined): 
   if (!pin || !cookie) return false;
   return safeEqual(await merchantSession(pin), cookie);
 }
+
+// ---- Staff accounts ----------------------------------------------------------
+
+export async function staffPinHash(pin: string): Promise<string> {
+  return hmacHex(appSecret(), `staffpin:${pin}`);
+}
+
+// "s.<id>.<signature>": changing the PIN invalidates the old session.
+export async function staffSession(id: string, pinHash: string): Promise<string> {
+  return `s.${id}.${await hmacHex(appSecret(), `staff:${id}:${pinHash}`)}`;
+}

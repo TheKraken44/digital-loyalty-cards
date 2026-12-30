@@ -1,12 +1,14 @@
 import { supabaseAdmin } from "./supabase";
+import { currentActor } from "./currentActor";
 
-export type EventType = "signup" | "add" | "remove" | "claim";
+export type EventType = "signup" | "add" | "remove" | "claim" | "note";
 
 export type LoyaltyEvent = {
   id: number;
   member_id: string;
   type: EventType;
   delta: number;
+  actor?: string | null;
   created_at: string;
 };
 
@@ -14,7 +16,8 @@ export type LoyaltyEvent = {
 export async function logEvent(memberId: string, type: EventType, delta = 0) {
   try {
     const db = supabaseAdmin();
-    await db.from("events").insert({ member_id: memberId, type, delta });
+    const actor = type === "signup" ? null : (await currentActor())?.name ?? null;
+    await db.from("events").insert({ member_id: memberId, type, delta, actor });
   } catch {
     /* table absente avant migration — non bloquant */
   }

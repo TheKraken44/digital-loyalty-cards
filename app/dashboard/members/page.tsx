@@ -8,11 +8,14 @@ export const dynamic = "force-dynamic";
 
 type SP = { q?: string; sort?: string; filter?: string };
 
+import { currentActor } from "@/lib/currentActor";
+
 export default async function Members({ searchParams }: { searchParams: Promise<SP> }) {
   const { q, sort = "recent", filter = "all" } = await searchParams;
   const { goal } = await getSettings();
   const db = supabaseAdmin();
 
+  const isAdmin = (await currentActor())?.role === "admin";
   let query = db.from("members").select("id,name,last_name,birthday,serial,points,total_earned,registered_at,updated_at,google_object_id").limit(300);
   if (q?.trim()) {
     // search first OR last name; strip the characters that break PostgREST `or` syntax
@@ -41,7 +44,7 @@ export default async function Members({ searchParams }: { searchParams: Promise<
     <div className="content-narrow">
       <div className="page-head">
         <div><div className="page-title">Members</div><div className="page-sub">{list.length} customer{list.length > 1 ? "s" : ""}</div></div>
-        <a className="s-btn s-ghost" href="/api/admin/export">⬇︎ Export CSV</a>
+        {isAdmin && <a className="s-btn s-ghost" href="/api/admin/export">⬇︎ Export CSV</a>}
       </div>
 
       <form className="toolbar" method="GET">

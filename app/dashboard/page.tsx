@@ -14,6 +14,7 @@ function timeAgo(iso: string): string {
   return `${Math.floor(h / 24)} d ago`;
 }
 const ACT: Record<string, (d: number) => string> = {
+  note: () => "note edited",
   signup: () => "signed up",
   add: (d) => `+${d} session${d > 1 ? "s" : ""}`,
   remove: () => "−1 (correction)",
@@ -140,7 +141,7 @@ export default async function Home() {
         {activity.map((e) => (
           <div key={e.id} className="row-item">
             <span className="av">{(e.name || "?").charAt(0).toUpperCase()}</span>
-            <div className="grow"><strong>{e.name || "Customer"}</strong> <span className="page-sub" style={{ display: "inline" }}>{ACT[e.type]?.(e.delta) ?? e.type}</span></div>
+            <div className="grow"><strong>{e.name || "Customer"}</strong> <span className="page-sub" style={{ display: "inline" }}>{ACT[e.type]?.(e.delta) ?? e.type}{e.actor ? ` · ${e.actor}` : ""}</span></div>
             <span className="t">{timeAgo(e.created_at)}</span>
           </div>
         ))}

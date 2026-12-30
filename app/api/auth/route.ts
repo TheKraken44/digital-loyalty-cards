@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { supabaseAdmin } from "@/lib/supabase";
-import { merchantSession } from "@/lib/linkSign";
+import { merchantSession, staffPinHash, staffSession } from "@/lib/linkSign";
 
 export const runtime = "nodejs";
 
@@ -81,7 +81,7 @@ export async function POST(req: NextRequest) {
   const expected = process.env.MERCHANT_PIN;
 
   // internal paths only (no open redirect, including protocol-relative "//host")
-  const safeNext = next.startsWith("/") && !next.startsWith("//") ? next : "/dashboard";
+  const safeNext = /^\/(?![\/\\])[^\\\t\r\n]*$/.test(next) ? next : "/dashboard";
   const ip = clientIp(req);
 
   // Trop d'essais ratés récents → on refuse, même si le PIN est bon.
@@ -92,7 +92,19 @@ export async function POST(req: NextRequest) {
     return NextResponse.redirect(url, 303);
   }
 
-  if (!expected || pin !== expected) {
+  const isAdmin = !!expected && pin === expected;
+  let staff: { id: string; pin_hash: string } | null = null;
+  if (!isAdmin && pin) {
+    const { data } = await supabaseAdmin()
+      .from("staff")
+      .select("id,pin_hash")
+      .eq("pin_hash", await staffPinHash(pin))
+      .eq("active", true)
+      .maybeSingle();
+    staff = data;
+  }
+
+  if (!isAdmin && !staff) {
     await recordFailure(ip);
     const url = new URL("/login", req.url);
     url.searchParams.set("error", "1");
@@ -100,10 +112,10 @@ export async function POST(req: NextRequest) {
     return NextResponse.redirect(url, 303);
   }
 
-  await clearAttempts(ip);
+  if (isAdmin) await clearAttempts(ip);
   const res = NextResponse.redirect(new URL(safeNext, req.url), 303);
   // The cookie holds an HMAC of the PIN, never the PIN itself.
-  res.cookies.set("mpin", await merchantSession(expected), {
+  res.cookies.set("mpin", staff ? await staffSession(staff.id, staff.pin_hash) : await merchantSession(expected!), {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production", // http in dev, https in prod
     sameSite: "lax",

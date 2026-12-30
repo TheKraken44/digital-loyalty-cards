@@ -19,10 +19,12 @@ export default function MemberActions({
   id,
   goal,
   initialPoints,
+  canRemove,
 }: {
   id: string;
   goal: number;
   initialPoints: number;
+  canRemove: boolean;
 }) {
   const router = useRouter();
   const [points, setPoints] = useState(initialPoints);
@@ -99,12 +101,14 @@ export default function MemberActions({
           </button>
         )}
 
+        {canRemove && (
         <button
           type="button" className="s-btn-full s-ghost" style={{ marginTop: 10 }} disabled={busy}
           onClick={() => send({ op: "remove" }, Math.max(0, points - 1))}
         >
           −1 stamp · fix a mistake
         </button>
+        )}
 
         <button
           type="button" className="s-btn-full s-ghost" style={{ marginTop: 10 }} disabled={busy}

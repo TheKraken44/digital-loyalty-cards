@@ -4,12 +4,14 @@ import { memberHistory } from "@/lib/events";
 import { age, formatBirthday, isBirthdayThisMonth } from "@/lib/birthday";
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import { currentActor } from "@/lib/currentActor";
 import MemberActions from "@/app/_components/MemberActions";
 
 export const dynamic = "force-dynamic";
 
 const EVT: Record<string, (d: number) => string> = {
   signup: () => "Signed up",
+  note: () => "Note edited",
   add: (d) => `+${d} session${d > 1 ? "s" : ""} 🎲`,
   remove: () => "−1 (correction)",
   claim: () => "🎉 Free session redeemed",
@@ -30,7 +32,8 @@ export default async function MemberPage({ params }: { params: Promise<{ id: str
   const points = member.points ?? 0;
   const post = `/api/admin/member/${id}`;
   const initial = (member.name || "?").trim().charAt(0).toUpperCase();
-  const history = await memberHistory(id, 15);
+  const history = await memberHistory(id, 100);
+  const isAdmin = (await currentActor())?.role === "admin";
   const lastVisit = history.find((e) => e.type === "add")?.created_at;
 
   // Profile (full name, birthday, age, birthday this month).
@@ -60,7 +63,7 @@ export default async function MemberPage({ params }: { params: Promise<{ id: str
         </div>
 
         {/* Stamps + actions: instant update, no reload */}
-        <MemberActions id={id} goal={goal} initialPoints={points} />
+        <MemberActions id={id} goal={goal} initialPoints={points} canRemove={isAdmin} />
 
         <div className="panel">
           <div className="panel-title">Profile</div>
@@ -92,7 +95,7 @@ export default async function MemberPage({ params }: { params: Promise<{ id: str
           {history.length === 0 && <p className="page-sub">No activity yet.</p>}
           {history.map((e) => (
             <div key={e.id} className="row-item">
-              <span className="grow">{EVT[e.type]?.(e.delta) ?? e.type}</span>
+              <span className="grow">{EVT[e.type]?.(e.delta) ?? e.type}{e.actor ? ` · ${e.actor}` : ""}</span>
               <span className="t">{fmt(e.created_at)}</span>
             </div>
           ))}

@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse, after } from "next/server";
 import { addPoints, removePoint, claimReward, setNote, pushUpdate } from "@/lib/members";
+import { currentActor } from "@/lib/currentActor";
+import { logEvent } from "@/lib/events";
 import { baseUrl } from "@/lib/url";
 import { supabaseAdmin } from "@/lib/supabase";
 
@@ -31,6 +33,10 @@ export async function POST(req: NextRequest, ctx: { params: Promise<{ id: string
   const { data: exists } = await db.from("members").select("id").eq("id", id).maybeSingle();
   if (!exists) return fail(404, "Member not found.");
 
+  const actor = await currentActor();
+  if (!actor) return fail(401, "Unauthorized");
+  if (op === "remove" && actor.role !== "admin") return fail(403, "Admin only.");
+
   let points: number | null = null;
   let mutated = false;
 
@@ -49,6 +55,7 @@ export async function POST(req: NextRequest, ctx: { params: Promise<{ id: string
     mutated = true;
   } else if (op === "note") {
     await setNote(id, String(form.get("note") || ""));
+    await logEvent(id, "note");
   } else if (op === "sync") {
     // Manual "resync wallets": re-sends the current state to both cards.
     mutated = true;
