@@ -178,21 +178,21 @@ export function buildLoyaltyClass(cfg: GoogleWalletConfig, s: Settings, base: st
   const modules: walletobjects_v1.Schema$TextModuleData[] = [
     {
       id: "rules",
-      header: "How it works",
-      body: `Collect a stamp at every game session. Attend ${goal} sessions and your next session is free!`,
+      header: "كيفاش خدامة",
+      body: `خود طابع فكل حصة. حضر ${goal} حصص والحصة الجاية فابور!`,
     },
   ];
-  if (s.hours) modules.push({ id: "hours", header: "Opening hours", body: s.hours });
-  if (s.address) modules.push({ id: "address", header: "Address", body: s.address });
-  if (s.phone) modules.push({ id: "phone", header: "Phone", body: s.phone });
+  if (s.hours) modules.push({ id: "hours", header: "الأوقات", body: s.hours });
+  if (s.address) modules.push({ id: "address", header: "العنوان", body: s.address });
+  if (s.phone) modules.push({ id: "phone", header: "التيليفون", body: s.phone });
 
   return {
     id: classId(cfg),
     issuerName: s.resto_name,
-    programName: `${s.resto_name} Loyalty Card`,
+    programName: `كارط الوفاء ${s.resto_name}`,
     programLogo: {
       sourceUri: { uri: logoUri(cfg, base) },
-      contentDescription: { defaultValue: { language: "en-US", value: `${s.resto_name} logo` } },
+      contentDescription: { defaultValue: { language: "ar", value: `${s.resto_name} logo` } },
     },
     hexBackgroundColor: "#38204F",
     // Same as the reference: classes are created/updated as UNDER_REVIEW.
@@ -222,17 +222,17 @@ export function buildLoyaltyObject(
     ready
       ? {
           id: "progress",
-          header: "Free session available! 🎉",
-          body: "Show this card at game night to redeem your free session.",
+          header: "عندك حصة فابور! 🎉",
+          body: "ورّي هاد الكارط فالحصة باش تاخد الحصة الفابور.",
         }
       : {
           id: "progress",
-          header: "Your Progress",
-          body: `${left} more session${left > 1 ? "s" : ""} until your free session 🎲`,
+          header: "التقدم ديالك",
+          body: `باقي ليك ${left} للحصة الفابور 🎲`,
         },
   ];
   const news = activePushMsg(member);
-  if (news) modules.push({ id: "news", header: "News", body: news });
+  if (news) modules.push({ id: "news", header: "جديد", body: news });
 
   return {
     id: objectId(cfg, member.id),
@@ -241,18 +241,18 @@ export function buildLoyaltyObject(
     accountId: member.serial,
     accountName: fullName,
     loyaltyPoints: {
-      label: "Stamps",
+      label: "الطوابع",
       balance: { string: `${displayStamps(points, goal)}/${goal}` },
     },
     secondaryLoyaltyPoints: {
-      label: "Free sessions",
+      label: "حصص فابور",
       balance: { int: rewards },
     },
     // Same QR as the Apple pass: the staff scan lands on /m/[id] (PIN-protected).
     barcode: {
       type: "QR_CODE",
       value: `${base}/m/${member.id}`,
-      alternateText: `Member ${member.serial}`,
+      alternateText: `العضو ${member.serial}`,
     },
     textModulesData: modules,
   };

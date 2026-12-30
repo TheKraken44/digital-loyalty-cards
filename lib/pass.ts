@@ -83,8 +83,8 @@ export function buildPassJson(member: Member, baseUrl: string, s: Settings) {
   // Lock-screen notification on +1 (carried by the front "news" field whose
   // value changes): countdown, or reward reached.
   const notifMsg = ready
-    ? "You've earned a free session! 🎉"
-    : `${left} more session${left > 1 ? "s" : ""} until your free session 🎲`;
+    ? "ربحتي حصة فابور! 🎉"
+    : `باقي ليك ${left} للحصة الفابور 🎲`;
 
   // ---- Targeted message (broadcast), per customer (member.push_msg) ----
   // IMPORTANT: lock-screen notifications only fire when the VALUE of a FRONT
@@ -93,7 +93,7 @@ export function buildPassJson(member: Member, baseUrl: string, s: Settings) {
   // changeMessage "%@". The back shows the full text WITHOUT changeMessage
   // (no double notification).
   const msg = activePushMsg(member);
-  const offerBack = msg ?? `Thank you for your loyalty at ${s.resto_name} 🎲`;
+  const offerBack = msg ?? `شكرا على الوفاء ديالك لـ ${s.resto_name} 🎲`;
   const newsFront = msg ?? notifMsg;
 
   // Back of the card: current offer → Google review → hours → address →
@@ -101,7 +101,7 @@ export function buildPassJson(member: Member, baseUrl: string, s: Settings) {
   const backFields: Record<string, unknown>[] = [
     {
       key: "offer",
-      label: msg ? "🔥 Current offer" : "📣 From the team",
+      label: msg ? "🔥 العرض الحالي" : "📣 من الفريق",
       value: offerBack,
     },
   ];
@@ -111,22 +111,22 @@ export function buildPassJson(member: Member, baseUrl: string, s: Settings) {
   if (s.review_url) {
     backFields.push({
       key: "avisGoogle",
-      label: "Your opinion matters ⭐️",
-      value: "Leave us a Google review 🙏",
-      attributedValue: `<a href="${baseUrl}/r/${member.id}">⭐️ Leave a Google review</a>`,
+      label: "رأيك مهم ⭐️",
+      value: "خلي لينا رأيك فـ Google 🙏",
+      attributedValue: `<a href="${baseUrl}/r/${member.id}">⭐️ خلي رأيك فـ Google</a>`,
     });
   }
 
   backFields.push(
-    { key: "horaires", label: "Opening hours", value: s.hours },
-    { key: "adresse", label: "Address", value: s.address },
+    { key: "horaires", label: "الأوقات", value: s.hours },
+    { key: "adresse", label: "العنوان", value: s.address },
     { key: "instagram", label: "Instagram", value: s.instagram }
   );
-  if (s.phone) backFields.push({ key: "tel", label: "Phone", value: s.phone });
+  if (s.phone) backFields.push({ key: "tel", label: "التيليفون", value: s.phone });
   backFields.push({
     key: "regle",
-    label: "Loyalty program",
-    value: `Every game session earns a stamp 🎲\nCollect ${goal} stamps and your next session is free!`,
+    label: "برنامج الوفاء",
+    value: `كل حصة كتعطيك طابع 🎲\nجمع ${goal} طوابع والحصة الجاية فابور!`,
   });
 
   return {
@@ -135,7 +135,7 @@ export function buildPassJson(member: Member, baseUrl: string, s: Settings) {
     teamIdentifier: process.env.TEAM_ID || "TEAMID1234",
     organizationName: s.resto_name,
     serialNumber: member.serial,
-    description: `${s.resto_name} loyalty card`,
+    description: `كارط الوفاء ${s.resto_name}`,
     logoText: s.resto_name,
     foregroundColor: "rgb(245, 240, 232)",
     backgroundColor: ready ? "rgb(28, 64, 36)" : "rgb(56, 32, 79)",
@@ -149,7 +149,7 @@ export function buildPassJson(member: Member, baseUrl: string, s: Settings) {
       headerFields: [
         {
           key: "points",
-          label: "STAMPS",
+          label: "الطوابع",
           value: `${displayCount}/${goal}`,
           // No changeMessage here: the notification is carried by "news" only
           // (otherwise Apple merges several messages into "Card updated").
@@ -157,11 +157,11 @@ export function buildPassJson(member: Member, baseUrl: string, s: Settings) {
       ],
       // No primaryFields: the strip image carries the stamp grid.
       secondaryFields: [
-        { key: "membre", label: "MEMBER", value: member.name },
+        { key: "membre", label: "العضو", value: member.name },
         {
           key: "reste",
-          label: "TO GO",
-          value: ready ? "Free session 🎉" : `${left} session${left > 1 ? "s" : ""}`,
+          label: "الباقي",
+          value: ready ? "حصة فابور 🎉" : `${left}`,
           textAlignment: "PKTextAlignmentRight",
         },
       ],

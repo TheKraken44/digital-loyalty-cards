@@ -2,7 +2,7 @@ import Link from "next/link";
 import { getSettings } from "@/lib/settings";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Terms of Use — Loyalty Card" };
+export const metadata = { title: "شروط الاستعمال — كارط الوفاء" };
 
 const h2: React.CSSProperties = {
   fontFamily: "var(--font-display), serif",
@@ -10,7 +10,7 @@ const h2: React.CSSProperties = {
   fontWeight: 700,
   color: "var(--cream)",
   textTransform: "none",
-  textAlign: "left",
+  textAlign: "start",
   margin: "28px 0 8px",
 };
 
@@ -19,94 +19,76 @@ export default async function Terms() {
   const s = await getSettings();
   const shop = s.resto_name;
   return (
-    <main style={{ maxWidth: 700, margin: "0 auto", padding: "44px 22px 90px", lineHeight: 1.65 }}>
+    <main dir="rtl" lang="ar" style={{ maxWidth: 700, margin: "0 auto", padding: "44px 22px 90px", lineHeight: 1.65 }}>
       <Link href="/join" style={{ color: "var(--copper)", fontSize: 14, textDecoration: "none" }}>
-        ← Back
+        → رجوع
       </Link>
 
-      <h1 style={{ fontFamily: "var(--font-display), serif", fontSize: 28, fontWeight: 800, color: "var(--cream)", textAlign: "left", margin: "16px 0 4px", textTransform: "none" }}>
-        Terms of Use
-      </h1>
+      <h1 style={{ fontFamily: "var(--font-display), serif", fontSize: 28, fontWeight: 800, color: "var(--cream)", textAlign: "start", margin: "16px 0 4px", textTransform: "none" }}>
+        شروط الاستعمال </h1>
       <p className="muted" style={{ marginBottom: 10 }}>
-        <strong>{shop}</strong> digital loyalty card.
+        كارط الوفاء الرقمية ديال <strong>{shop}</strong>.
       </p>
 
-      <h2 style={h2}>1. Purpose</h2>
+      <h2 style={h2}>1. الهدف</h2>
       <p className="muted">
-        These terms govern the use of the {shop} digital loyalty card, added to the customer&apos;s
-        Apple Wallet or Google Wallet. By adding the card, the customer accepts these terms.
+        هاد الشروط كتنظم استعمال كارط الوفاء ديال {shop} فـ Apple Wallet ولا Google Wallet. ملي كتزيد الكارط، راك قابل هاد الشروط.
       </p>
 
-      <h2 style={h2}>2. Contact</h2>
+      <h2 style={h2}>2. التواصل</h2>
       <p className="muted">
-        The card is provided by {shop}.{" "}
+        الكارط كيقدمها {shop}.{" "}
         {s.instagram ? (
           <>
-            Contact us by direct message on{" "}
+            تواصل معانا برسالة فـ{" "}
             <a href={s.instagram} target="_blank" rel="noopener">Instagram</a>
-            {s.phone ? <> or by phone at {s.phone}</> : null}.
+            {s.phone ? <> ولا بالتيليفون <bdi>{s.phone}</bdi></> : null}.
           </>
         ) : s.phone ? (
-          <>Contact us by phone at {s.phone}.</>
+          <>تواصل معانا فالتيليفون <bdi>{s.phone}</bdi>.</>
         ) : (
-          <>Contact us at a game night.</>
+          <>تواصل معانا فشي حصة.</>
         )}
       </p>
 
-      <h2 style={h2}>3. The loyalty program</h2>
+      <h2 style={h2}>3. برنامج الوفاء</h2>
       <p className="muted">
-        Each game session attended earns one stamp, added to the card by the staff.
-        Once {s.goal} stamps are collected, the customer gets their next session free. Stamps have no
-        cash value and cannot be transferred, exchanged or refunded. The shop may change or end
-        the program at any time.
+        كل حصة حضرتي ليها كتعطيك طابع، وكيزيدو المنظمين. ملي تجمع {s.goal} طوابع، الحصة الجاية فابور. الطوابع ما عندهاش قيمة مالية وما كتحولش وما كتبدلش وما كتردش. {shop} يقدر يبدل البرنامج ولا يوقفو فأي وقت.
       </p>
 
-      <h2 style={h2}>4. Data we collect and why</h2>
+      <h2 style={h2}>4. المعلومات اللي كنجمعو وعلاش</h2>
       <p className="muted">
-        At signup we collect your first and last name and, optionally, your birthday and phone
-        number. This data is only used to manage your loyalty card, send card updates and
-        notifications (stamp balance, offers, birthday message), and identify you if you lose your
-        card. Your data is never sold or shared with third parties for marketing.
+        فالتسجيل كناخدو السمية والنسب، وإلى بغيتي تاريخ الازدياد والتيليفون. كنستعملوهم غير باش نسيرو الكارط، نصيفطو التحديثات والإشعارات (الطوابع، العروض، عيد الميلاد)، ونعرفوك إلى ضاعت ليك الكارط. ما كنبيعوهمش وما كنعطيوهمش لشي طرف آخر للإشهار.
       </p>
 
-      <h2 style={h2}>5. Notifications</h2>
+      <h2 style={h2}>5. الإشعارات</h2>
       <p className="muted">
-        Card updates and notifications are delivered free of charge through Apple Wallet or Google
-        Wallet. You can turn them off at any time in your card&apos;s settings, or simply remove the
-        card from your phone.
+        التحديثات والإشعارات كيوصلو فابور عبر Apple Wallet ولا Google Wallet. تقدر توقفهم من إعدادات الكارط، ولا تمسح الكارط من تيليفونك.
       </p>
 
-      <h2 style={h2}>6. Data retention</h2>
+      <h2 style={h2}>6. مدة حفظ المعلومات</h2>
       <p className="muted">
-        Data is kept while the loyalty card is active, then deleted on request or after a long
-        period of inactivity, subject to any legal retention periods.
+        المعلومات كتبقى محفوظة مادام الكارط خدامة، ومن بعد كتمسح إلى طلبتي ولا من بعد مدة طويلة بلا استعمال، مع احترام الآجال القانونية.
       </p>
 
-      <h2 style={h2}>7. Your rights</h2>
+      <h2 style={h2}>7. الحقوق ديالك</h2>
       <p className="muted">
-        You may request access to, correction of, or deletion of your data, or object to its use,
-        by contacting us as described above. You may also contact your local data protection
-        authority.
+        تقدر تطلب تشوف المعلومات ديالك ولا تصححها ولا تمسحها، ولا تعارض استعمالها، بالتواصل معانا. وتقدر حتى تتاصل بالهيئة المكلفة بحماية المعطيات الشخصية.
       </p>
 
-      <h2 style={h2}>8. Apple Wallet and Google Wallet</h2>
+      <h2 style={h2}>8. Apple Wallet و Google Wallet</h2>
       <p className="muted">
-        The card works inside Apple Wallet or Google Wallet, which are subject to Apple&apos;s and
-        Google&apos;s own terms. {shop} is not responsible for these services or for the
-        customer&apos;s device.
+        الكارط خدامة داخل Apple Wallet ولا Google Wallet، واللي عندهم الشروط ديالهم. {shop} ما مسؤولش على هاد الخدمات ولا على تيليفون الزبون.
       </p>
 
-      <h2 style={h2}>9. Liability</h2>
+      <h2 style={h2}>9. المسؤولية</h2>
       <p className="muted">
-        The service is provided “as is”. {shop} is not liable for temporary unavailability, for a
-        notification that is not received (delivery is not guaranteed by Apple or Google), or for
-        stamps lost through misuse.
+        الخدمة كتقدم كيف ما هي. {shop} ما مسؤولش على توقف مؤقت، ولا على إشعار ما وصلش (Apple وGoogle ما كيضمنوش الوصول)، ولا على طوابع ضاعو بسبب سوء الاستعمال.
       </p>
 
-      <h2 style={h2}>10. Changes to these terms</h2>
+      <h2 style={h2}>10. تغيير الشروط</h2>
       <p className="muted">
-        These terms may change at any time. The version that applies is the one published on this
-        page when the card is used.
+        هاد الشروط تقدر تتبدل فأي وقت. النسخة المعتمدة هي اللي منشورة فهاد الصفحة وقت استعمال الكارط.
       </p>
     </main>
   );

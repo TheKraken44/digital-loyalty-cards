@@ -718,3 +718,5 @@ a.row-item { text-decoration: none; color: inherit; }
   .spark { gap: 4px; min-width: 0; }
   .spark-day { font-size: 9px; letter-spacing: -0.02em; }
 }
+
+[dir="rtl"] .date-ph { left: auto; right: 14px; }

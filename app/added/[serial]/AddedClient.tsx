@@ -65,13 +65,12 @@ export default function AddedClient({
 
   if (added) {
     return (
-      <div className="card ready">
+      <div className="card ready" dir="rtl" lang="ar">
         <div style={{ fontSize: 64, lineHeight: 1 }}>✅</div>
-        <h1 style={{ marginTop: 10 }}>Card added!</h1>
-        <h2>Welcome, {name}</h2>
+        <h1 style={{ marginTop: 10 }}>تزادت الكارط!</h1>
+        <h2>مرحبا {name}</h2>
         <p className="muted">
-          Your loyalty card is now in Apple Wallet. Show it every time you order to collect your
-          stamps 🎲
+          كارط الوفاء دابا فـ Apple Wallet. ورّيها فكل حصة باش تاخد الطابع 🎲
         </p>
       </div>
     );
@@ -79,25 +78,22 @@ export default function AddedClient({
 
   const apple = appleUrl && (
     <a key="apple" ref={appleLink} className="btn wallet-btn apple" href={appleUrl}>
-      Add to Apple Wallet
-    </a>
+      زيدها فـ Apple Wallet </a>
   );
   const google = googleUrl && (
     <a key="google" className="btn wallet-btn google" href={googleUrl}>
-      Add to Google Wallet
-    </a>
+      زيدها فـ Google Wallet </a>
   );
   // Show the wallet that matches the phone first.
   const buttons = platform === "android" ? [google, apple] : [apple, google];
 
   return (
-    <div className="card">
+    <div className="card" dir="rtl" lang="ar">
       <div style={{ fontSize: 56, lineHeight: 1 }}>🎲</div>
-      <h1 style={{ marginTop: 12 }}>Your loyalty card is ready</h1>
-      <h2>Welcome, {name}</h2>
+      <h1 style={{ marginTop: 12 }}>كارط الوفاء ديالك واجدة</h1>
+      <h2>مرحبا {name}</h2>
       <p className="muted">
-        Attend 9 sessions, get the 10th free. Add your card to your phone&apos;s wallet — your stamps
-        update automatically.
+        حضر 9 حصص، والعاشرة فابور. زيد الكارط للـWallet ديال تيليفونك، والطوابع كيتزادو بوحدهم.
       </p>
       <div className="spacer" />
 
@@ -105,31 +101,30 @@ export default function AddedClient({
         <div className="wallet-buttons">{buttons}</div>
       ) : (
         <p className="muted">
-          Digital wallet cards are not available yet. Please ask the staff to add stamps for you.
+          كارط الـWallet مازال ما متوفراش. طلب من المنظمين يزيدو ليك الطوابع.
         </p>
       )}
 
       {appleUrl && (
         <p className="muted" style={{ marginTop: 18, fontSize: 13 }}>
-          On iPhone, tap <strong>Add</strong> in the top-right corner after opening the card. This
-          page confirms automatically.
+          فـiPhone، من بعد ما تتحل الكارط ورك على <strong>Add</strong> (أو Ajouter) الفوق. هاد الصفحة غادي تأكد بوحدها.
         </p>
       )}
       {googleUrl && (
         <p className="muted" style={{ marginTop: 8, fontSize: 13 }}>
-          On Android, tap <strong>Add to Google Wallet</strong> and then <strong>Save</strong>.
+          فـAndroid، ورك على <strong>زيدها فـ Google Wallet</strong> ومن بعد <strong>Save</strong> (أو حفظ).
         </p>
       )}
 
       <div className="spacer" />
       <p className="muted" style={{ fontSize: 13 }}>
-        No wallet? Take a screenshot of your card&apos;s QR code and show it at game night.
+        ما عندكش Wallet؟ دير screenshot للـQR ديال الكارط وورّيه فالحصة.
       </p>
       <div className="qr">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={memberQr} alt={`Loyalty card QR code, member ${serial}`} />
+        <img src={memberQr} alt={`QR ديال الكارط، العضو ${serial}`} />
       </div>
-      <p className="muted" style={{ fontSize: 12 }}>Member {serial}</p>
+      <p className="muted" style={{ fontSize: 12 }}>العضو <bdi>{serial}</bdi></p>
     </div>
   );
 }

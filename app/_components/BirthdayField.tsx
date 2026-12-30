@@ -14,12 +14,12 @@ export default function BirthdayField() {
         name="birthday"
         type="date"
         autoComplete="bday"
-        aria-label="Birthday (optional)"
+        aria-label="تاريخ الازدياد (اختياري)"
         className={value ? undefined : "date-empty"}
         value={value}
         onChange={(e) => setValue(e.target.value)}
       />
-      {!value && <span className="date-ph" aria-hidden="true">Birthday (optional)</span>}
+      {!value && <span className="date-ph" aria-hidden="true">تاريخ الازدياد (اختياري)</span>}
     </div>
   );
 }
