@@ -8,7 +8,7 @@ export type Segment = "all" | "inactive" | "reward" | "near";
 export const SEGMENT_LABELS: Record<Segment, string> = {
   all: "All active customers",
   inactive: "Inactive for 30 days",
-  reward: "Free coffee available",
+  reward: "Free session available",
   near: "Close to a reward (≤2 left)",
 };
 

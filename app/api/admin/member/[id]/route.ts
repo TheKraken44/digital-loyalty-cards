@@ -36,7 +36,7 @@ export async function POST(req: NextRequest, ctx: { params: Promise<{ id: string
 
   if (op === "add") {
     const n = Number(form.get("n") ?? "1");
-    if (!Number.isInteger(n) || n < 1) return fail(400, "Invalid number of coffees.");
+    if (!Number.isInteger(n) || n < 1) return fail(400, "Invalid number of sessions.");
     points = await addPoints(id, n); // capped at 100 per request
     mutated = true;
   } else if (op === "remove") {
@@ -45,7 +45,7 @@ export async function POST(req: NextRequest, ctx: { params: Promise<{ id: string
   } else if (op === "claim") {
     points = await claimReward(id);
     // Not enough stamps (or already redeemed by a simultaneous request).
-    if (points == null) return fail(409, "No free coffee available.");
+    if (points == null) return fail(409, "No free session available.");
     mutated = true;
   } else if (op === "note") {
     await setNote(id, String(form.get("note") || ""));

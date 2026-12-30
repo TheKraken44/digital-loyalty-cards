@@ -10,9 +10,9 @@ export const dynamic = "force-dynamic";
 
 const EVT: Record<string, (d: number) => string> = {
   signup: () => "Signed up",
-  add: (d) => `+${d} coffee${d > 1 ? "s" : ""} ☕`,
+  add: (d) => `+${d} session${d > 1 ? "s" : ""} 🎲`,
   remove: () => "−1 (correction)",
-  claim: () => "🎉 Free coffee redeemed",
+  claim: () => "🎉 Free session redeemed",
 };
 function fmt(iso: string) {
   const d = new Date(iso);
@@ -53,7 +53,7 @@ export default async function MemberPage({ params }: { params: Promise<{ id: str
                 {bdayThisMonth && <span className="chip green" title="Birthday this month">🎂 birthday this month</span>}
               </div>
               <div className="page-sub">
-                {member.serial} · {member.total_earned ?? 0} coffees in total{lastVisit ? ` · last visit ${fmt(lastVisit)}` : ""}
+                {member.serial} · {member.total_earned ?? 0} sessions in total{lastVisit ? ` · last visit ${fmt(lastVisit)}` : ""}
               </div>
             </div>
           </div>

@@ -17,8 +17,8 @@ const fraunces = Fraunces({
 });
 
 export const metadata: Metadata = {
-  title: "Coffee Shop — Loyalty Card",
-  description: "Coffee shop loyalty card: buy 9 coffees, get the 10th free.",
+  title: "BOARD GAME EL JADIDA — Loyalty Card",
+  description: "Board game loyalty card: attend 9 sessions, get the 10th free.",
   // iOS detects card numbers (e.g. 67598271) as phone numbers and makes them
   // tappable ("Call?"). Turn that auto-detection off.
   formatDetection: { telephone: false },

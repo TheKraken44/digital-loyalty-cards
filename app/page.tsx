@@ -13,11 +13,11 @@ export default async function Home() {
 
   return (
     <div className="card">
-      <h1>☕ {s.resto_name}</h1>
+      <h1>🎲 {s.resto_name}</h1>
       <h2>Loyalty Card</h2>
       <p className="muted">
         Scan this QR code to add your loyalty card to Apple Wallet or Google Wallet. Buy {s.goal}{" "}
-        coffees, get the {s.goal + 1}th free!
+        sessions, get the {s.goal + 1}th free!
       </p>
       <div className="qr">
         {/* eslint-disable-next-line @next/next/no-img-element */}

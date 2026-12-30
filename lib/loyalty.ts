@@ -1,4 +1,4 @@
-// Buy 9 coffees, the 10th is free: 9 stamps = 1 free coffee.
+// Buy 9 sessions, the 10th is free: 9 stamps = 1 free session.
 export const GOAL = 9; // default goal (overridden by settings.goal)
 
 // Stamps in the current cycle (0..goal-1).
@@ -6,7 +6,7 @@ export function cycle(points: number, goal: number = GOAL): number {
   return ((points % goal) + goal) % goal;
 }
 
-// Free coffees available (cumulative).
+// Free sessions available (cumulative).
 export function rewardsAvailable(points: number, goal: number = GOAL): number {
   return Math.floor(Math.max(0, points) / goal);
 }

@@ -92,7 +92,7 @@ export default async function Members({ searchParams }: { searchParams: Promise<
                   <td><span className="page-sub">{m.serial}</span></td>
                   <td>{displayStamps(m.points ?? 0, goal)}/{goal}</td>
                   <td>
-                    {r > 0 ? <span className="chip green">🎉 {r} free coffee{r > 1 ? "s" : ""}</span>
+                    {r > 0 ? <span className="chip green">🎉 {r} free session{r > 1 ? "s" : ""}</span>
                       : m.registered_at || m.google_object_id
                         ? <span className="chip copper">{[m.registered_at && "Apple", m.google_object_id && "Google"].filter(Boolean).join(" · ")}</span>
                         : <span className="chip gray">no wallet</span>}

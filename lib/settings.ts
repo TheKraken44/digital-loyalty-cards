@@ -19,10 +19,10 @@ export type Settings = {
 
 // Default review-nudge message (used when review_nudge_text is empty).
 export const DEFAULT_REVIEW_TEXT =
-  "We hope you enjoyed your coffee! ☕ A ⭐️ review would mean a lot to us — the link is on the back of your card. Thank you!";
+  "We hope you enjoyed game night! 🎲 A ⭐️ review would mean a lot to us — the link is on the back of your card. Thank you!";
 
 export const DEFAULT_SETTINGS: Settings = {
-  resto_name: "Coffee Shop",
+  resto_name: "BOARD GAME EL JADIDA",
   address: "1 Example Street\nYour City",
   phone: null,
   hours: "Mon–Fri · 7am–6pm\nSat–Sun · 8am–5pm",

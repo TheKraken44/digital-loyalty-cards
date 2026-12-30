@@ -71,7 +71,7 @@ export default function AddedClient({
         <h2>Welcome, {name}</h2>
         <p className="muted">
           Your loyalty card is now in Apple Wallet. Show it every time you order to collect your
-          stamps ☕
+          stamps 🎲
         </p>
       </div>
     );
@@ -92,11 +92,11 @@ export default function AddedClient({
 
   return (
     <div className="card">
-      <div style={{ fontSize: 56, lineHeight: 1 }}>☕</div>
+      <div style={{ fontSize: 56, lineHeight: 1 }}>🎲</div>
       <h1 style={{ marginTop: 12 }}>Your loyalty card is ready</h1>
       <h2>Welcome, {name}</h2>
       <p className="muted">
-        Buy 9 coffees, get the 10th free. Add your card to your phone&apos;s wallet — your stamps
+        Attend 9 sessions, get the 10th free. Add your card to your phone&apos;s wallet — your stamps
         update automatically.
       </p>
       <div className="spacer" />
@@ -123,7 +123,7 @@ export default function AddedClient({
 
       <div className="spacer" />
       <p className="muted" style={{ fontSize: 13 }}>
-        No wallet? Take a screenshot of your card&apos;s QR code and show it at the counter.
+        No wallet? Take a screenshot of your card&apos;s QR code and show it at game night.
       </p>
       <div className="qr">
         {/* eslint-disable-next-line @next/next/no-img-element */}

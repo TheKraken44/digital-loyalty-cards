@@ -3,9 +3,9 @@ import fs from "node:fs";
 import path from "node:path";
 
 // Renders the Wallet card's "stamps" strip: a grid of circles.
-// Empty = outlined circle. Filled = a coffee cup (pass-model/coffee.png if you
-// provide one, otherwise a drawn SVG cup). Transparent background → the card
-// colour (espresso brown, or green when a reward is ready) shows through.
+// Empty = outlined circle. Filled = a die (pass-model/stamp.png if you
+// provide one, otherwise a drawn SVG die). Transparent background → the card
+// colour (aubergine, or green when a reward is ready) shows through.
 // Apple strip size (storeCard): 375×144 @1x, ×2, ×3.
 
 const BASE_W = 375;
@@ -16,7 +16,7 @@ let stampHref: string | null | undefined;
 function stampImage(): string | null {
   if (stampHref !== undefined) return stampHref;
   try {
-    const p = path.join(process.cwd(), "pass-model", "coffee.png");
+    const p = path.join(process.cwd(), "pass-model", "stamp.png");
     stampHref = "data:image/png;base64," + fs.readFileSync(p).toString("base64");
   } catch {
     stampHref = null;
@@ -24,30 +24,20 @@ function stampImage(): string | null {
   return stampHref;
 }
 
-// Default stamp: a simple coffee cup with a saucer and steam.
-export function drawnCoffee(cx: number, cy: number, r: number): string {
+// Default stamp: a die showing five.
+export function drawnDie(cx: number, cy: number, r: number): string {
   const f = (n: number) => n.toFixed(1);
-  const w = r * 0.9; // cup width
-  const h = r * 0.62; // cup height
-  const top = cy - h * 0.35;
-  const left = cx - w / 2 - r * 0.08;
-  return (
-    // saucer
-    `<ellipse cx="${f(cx - r * 0.08)}" cy="${f(top + h + r * 0.08)}" rx="${f(w * 0.72)}" ry="${f(r * 0.1)}" fill="#e9d8c0"/>` +
-    // cup body
-    `<path d="M${f(left)} ${f(top)} h${f(w)} v${f(h * 0.55)} a${f(w / 2)} ${f(h * 0.45)} 0 0 1 ${f(-w)} 0 z" fill="#f5ecde"/>` +
-    // coffee surface
-    `<ellipse cx="${f(left + w / 2)}" cy="${f(top + r * 0.02)}" rx="${f(w / 2 - r * 0.06)}" ry="${f(r * 0.07)}" fill="#6b3f22"/>` +
-    // handle
-    `<circle cx="${f(left + w + r * 0.1)}" cy="${f(top + h * 0.35)}" r="${f(r * 0.16)}" fill="none" stroke="#f5ecde" stroke-width="${f(r * 0.09)}"/>` +
-    // steam
-    `<path d="M${f(cx - r * 0.2)} ${f(top - r * 0.12)} q${f(r * 0.1)} ${f(-r * 0.12)} 0 ${f(-r * 0.24)} M${f(cx + r * 0.02)} ${f(top - r * 0.12)} q${f(r * 0.1)} ${f(-r * 0.12)} 0 ${f(-r * 0.24)}" fill="none" stroke="#f5ecde" stroke-width="${f(r * 0.06)}" stroke-linecap="round" opacity="0.8"/>`
-  );
+  const s = r * 1.1;
+  const d = s * 0.27;
+  const pips = [[-d, -d], [d, -d], [0, 0], [-d, d], [d, d]]
+    .map(([x, y]) => `<circle cx="${f(cx + x)}" cy="${f(cy + y)}" r="${f(s * 0.085)}" fill="#38204F"/>`)
+    .join("");
+  return `<rect x="${f(cx - s / 2)}" y="${f(cy - s / 2)}" width="${f(s)}" height="${f(s)}" rx="${f(s * 0.2)}" fill="#F5F0E8"/>` + pips;
 }
 
 function ring(cx: number, cy: number, r: number): string {
   // léger disque sombre translucide → le slot vide reste lisible par-dessus la photo
-  return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="rgba(15,10,7,0.45)" stroke="#f3e9d8" stroke-width="2.5"/>`;
+  return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="rgba(20,10,30,0.45)" stroke="#A98BC9" stroke-width="2.5"/>`;
 }
 
 function buildSvg(filled: number, goal: number, scale: number, scrim = false): string {
@@ -65,7 +55,7 @@ function buildSvg(filled: number, goal: number, scale: number, scrim = false): s
 
   const parts: string[] = [];
   // voile sombre par-dessus la photo de fond pour garder les ronds lisibles
-  if (scrim) parts.push(`<rect x="0" y="0" width="${BASE_W}" height="${BASE_H}" fill="rgba(26,17,11,0.42)"/>`);
+  if (scrim) parts.push(`<rect x="0" y="0" width="${BASE_W}" height="${BASE_H}" fill="rgba(30,16,44,0.42)"/>`);
   for (let i = 0; i < goal; i++) {
     const row = Math.floor(i / cols);
     const colCount = Math.min(cols, goal - row * cols);
@@ -80,7 +70,7 @@ function buildSvg(filled: number, goal: number, scale: number, scrim = false): s
       parts.push(
         href
           ? `<image xlink:href="${href}" x="${(cx - imgSize / 2).toFixed(1)}" y="${(cy - imgSize / 2).toFixed(1)}" width="${imgSize.toFixed(1)}" height="${imgSize.toFixed(1)}" preserveAspectRatio="xMidYMid meet"/>`
-          : drawnCoffee(cx, cy, r)
+          : drawnDie(cx, cy, r)
       );
     }
   }
@@ -91,7 +81,7 @@ function buildSvg(filled: number, goal: number, scale: number, scrim = false): s
 }
 
 // Renders one resolution: stamp grid (+ scrim) OVER the background strip
-// (pass-model/strip*.png, coffee-bean artwork). Missing image → transparent.
+// (pass-model/strip*.png, background artwork). Missing image → transparent.
 async function composeOne(name: string, scale: number, filled: number, goal: number): Promise<Buffer> {
   const w = BASE_W * scale;
   const h = BASE_H * scale;

@@ -49,14 +49,14 @@ export default async function Terms() {
         ) : s.phone ? (
           <>Contact us by phone at {s.phone}.</>
         ) : (
-          <>Contact us in the shop.</>
+          <>Contact us at a game night.</>
         )}
       </p>
 
       <h2 style={h2}>3. The loyalty program</h2>
       <p className="muted">
-        Each eligible coffee bought in the shop earns one stamp, added to the card by the staff.
-        Once {s.goal} stamps are collected, the customer gets their next coffee free. Stamps have no
+        Each game session attended earns one stamp, added to the card by the staff.
+        Once {s.goal} stamps are collected, the customer gets their next session free. Stamps have no
         cash value and cannot be transferred, exchanged or refunded. The shop may change or end
         the program at any time.
       </p>

@@ -20,7 +20,7 @@ export async function GET() {
     .order("created_at", { ascending: false });
 
   const rows = data ?? [];
-  const header = ["First name", "Last name", "Birthday", "Phone", "Serial", "Stamps", "Total coffees", "Apple Wallet", "Google Wallet", "Signed up"];
+  const header = ["First name", "Last name", "Birthday", "Phone", "Serial", "Stamps", "Total sessions", "Apple Wallet", "Google Wallet", "Signed up"];
   const lines = [header.join(",")];
   for (const m of rows) {
     lines.push(
@@ -43,7 +43,7 @@ export async function GET() {
   return new NextResponse(csv, {
     headers: {
       "Content-Type": "text/csv; charset=utf-8",
-      "Content-Disposition": `attachment; filename="coffee-loyalty-customers.csv"`,
+      "Content-Disposition": `attachment; filename="bgej-loyalty-customers.csv"`,
     },
   });
 }

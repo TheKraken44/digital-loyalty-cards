@@ -14,7 +14,7 @@ export default async function Login({
     <div className="card">
       <h1>🔒 Staff area</h1>
       <h2>{s.resto_name}</h2>
-      <p className="muted">Enter the shop PIN to open the customer card.</p>
+      <p className="muted">Enter the staff PIN to open the customer card.</p>
       {sp.error === "locked" ? (
         <p style={{ color: "#ff9b9b", fontSize: 14, marginTop: 8 }}>
           Too many attempts. Please try again in 15 minutes.

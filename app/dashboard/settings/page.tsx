@@ -20,7 +20,7 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
       {saved != null && <div className="note ok">✅ Settings saved. Cards already in Apple Wallet and Google Wallet update automatically (within a few seconds).</div>}
 
       <div className="panel">
-        <div className="panel-title">Coffee shop</div>
+        <div className="panel-title">Community</div>
         <form action="/api/admin/settings" method="POST" className="form-grid">
           <input type="hidden" name="section" value="resto" />
           <label>Name<input name="resto_name" defaultValue={s.resto_name} /></label>
@@ -70,14 +70,14 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
 
       <div className="panel">
         <div className="panel-title">Signup QR code (to print)</div>
-        <p className="page-sub">Display this QR code at the counter. Customers scan it to add their card to Apple Wallet or Google Wallet.</p>
+        <p className="page-sub">Display this QR code at game night. Customers scan it to add their card to Apple Wallet or Google Wallet.</p>
         <div style={{ marginTop: 12 }}><div className="qr-print"><img src={qr} alt="Signup QR code" /></div></div>
         <p className="page-sub" style={{ marginTop: 8 }}>{joinUrl}</p>
       </div>
 
       <div className="panel">
         <div className="panel-title">Loyalty program</div>
-        <p className="page-sub">Buy {s.goal} coffees, get the next one free: {s.goal} stamps = 1 free coffee. The goal is fixed in the database to keep every card consistent.</p>
+        <p className="page-sub">Attend {s.goal} sessions, get the next one free: {s.goal} stamps = 1 free session. The goal is fixed in the database to keep every card consistent.</p>
       </div>
 
       <div className="panel">

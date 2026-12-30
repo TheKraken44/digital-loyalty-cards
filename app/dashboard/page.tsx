@@ -15,9 +15,9 @@ function timeAgo(iso: string): string {
 }
 const ACT: Record<string, (d: number) => string> = {
   signup: () => "signed up",
-  add: (d) => `+${d} coffee${d > 1 ? "s" : ""}`,
+  add: (d) => `+${d} session${d > 1 ? "s" : ""}`,
   remove: () => "−1 (correction)",
-  claim: () => "🎉 free coffee redeemed",
+  claim: () => "🎉 free session redeemed",
 };
 
 export default async function Home() {
@@ -25,7 +25,7 @@ export default async function Home() {
   const { data: members } = await db.from("members").select("registered_at,total_earned,created_at");
   const list = members ?? [];
   const active = list.filter((m) => m.registered_at).length;
-  const coffees = list.reduce((a, m) => a + (m.total_earned ?? 0), 0);
+  const sessions = list.reduce((a, m) => a + (m.total_earned ?? 0), 0);
 
   let migrationNeeded = false;
   try {
@@ -75,7 +75,7 @@ export default async function Home() {
       <div className="page-head">
         <div>
           <div className="page-title">Hello 👋</div>
-          <div className="page-sub">Overview of your coffee loyalty program</div>
+          <div className="page-sub">Overview of your board game loyalty program</div>
         </div>
       </div>
 
@@ -114,7 +114,7 @@ export default async function Home() {
         <div className="kpi"><div className="ico">👥</div><div className="v">{list.length}</div><div className="l">Members</div></div>
         <div className="kpi"><div className="ico">📲</div><div className="v">{active}</div><div className="l">Active Apple cards</div></div>
         <div className="kpi"><div className="ico">🔁</div><div className="v">{retention}%</div><div className="l">Return rate</div></div>
-        <div className="kpi"><div className="ico">☕</div><div className="v">{coffees}</div><div className="l">Coffees stamped</div></div>
+        <div className="kpi"><div className="ico">🎲</div><div className="v">{sessions}</div><div className="l">Sessions stamped</div></div>
       </div>
 
       {/* ───────── Win-back ───────── */}

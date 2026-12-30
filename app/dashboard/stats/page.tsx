@@ -54,7 +54,7 @@ export default async function Stats() {
   });
   const maxW = Math.max(1, ...weeks.map((w) => w.count));
 
-  // ── Most loyal customers (by total coffees) ──
+  // ── Most loyal customers (by total sessions) ──
   const top = members
     .filter((m) => (m.total_earned ?? 0) > 0)
     .sort((a, b) => (b.total_earned ?? 0) - (a.total_earned ?? 0))
@@ -100,7 +100,7 @@ export default async function Stats() {
         <div className="panel-title">Activity</div>
         <table className="tbl stats-matrix">
           <thead>
-            <tr><th>Period</th><th>Scans</th><th>Free coffees</th><th>New members</th></tr>
+            <tr><th>Period</th><th>Scans</th><th>Free sessions</th><th>New members</th></tr>
           </thead>
           <tbody>
             {periods.map((p) => (
@@ -119,12 +119,12 @@ export default async function Stats() {
         {/* ── Most loyal customers ── */}
         <div className="panel">
           <div className="panel-title">Most loyal customers</div>
-          {top.length === 0 && <p className="page-sub">No coffees stamped yet.</p>}
+          {top.length === 0 && <p className="page-sub">No sessions stamped yet.</p>}
           {top.map((m, i) => (
             <Link key={m.id} href={`/m/${m.id}`} className="row-item rank-row">
               <span className={"rank" + (i < 3 ? " top3" : "")}>{i + 1}</span>
               <span className="grow">{fullName(m)}</span>
-              <span className="t">{m.total_earned} ☕</span>
+              <span className="t">{m.total_earned} 🎲</span>
             </Link>
           ))}
         </div>

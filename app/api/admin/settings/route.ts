@@ -27,7 +27,7 @@ export async function POST(req: NextRequest) {
     });
   } else {
     await updateSettings({
-      resto_name: String(f.get("resto_name") || "").trim() || "Coffee Shop",
+      resto_name: String(f.get("resto_name") || "").trim() || "BOARD GAME EL JADIDA",
       address: String(f.get("address") || "").trim(),
       phone: String(f.get("phone") || "").trim() || null,
       hours: String(f.get("hours") || "").trim(),

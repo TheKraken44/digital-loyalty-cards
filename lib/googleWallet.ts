@@ -66,7 +66,7 @@ function normalizeKey(raw: string): string {
 
 export function googleWalletConfig(env: Env = process.env): GoogleWalletConfig | null {
   if (missingGoogleWalletEnv(env).length) return null;
-  const classSuffix = (env.GOOGLE_WALLET_CLASS_SUFFIX || "coffee_loyalty").trim();
+  const classSuffix = (env.GOOGLE_WALLET_CLASS_SUFFIX || "bgej_loyalty").trim();
   if (!/^[\w.-]+$/.test(classSuffix)) {
     log("invalid GOOGLE_WALLET_CLASS_SUFFIX (letters, digits, '.', '_' and '-' only)");
     return null;
@@ -179,7 +179,7 @@ export function buildLoyaltyClass(cfg: GoogleWalletConfig, s: Settings, base: st
     {
       id: "rules",
       header: "How it works",
-      body: `Collect a stamp with every coffee. Buy ${goal} coffees and your next coffee is free!`,
+      body: `Collect a stamp at every game session. Attend ${goal} sessions and your next session is free!`,
     },
   ];
   if (s.hours) modules.push({ id: "hours", header: "Opening hours", body: s.hours });
@@ -194,7 +194,7 @@ export function buildLoyaltyClass(cfg: GoogleWalletConfig, s: Settings, base: st
       sourceUri: { uri: logoUri(cfg, base) },
       contentDescription: { defaultValue: { language: "en-US", value: `${s.resto_name} logo` } },
     },
-    hexBackgroundColor: "#3b2416",
+    hexBackgroundColor: "#38204F",
     // Same as the reference: classes are created/updated as UNDER_REVIEW.
     reviewStatus: "UNDER_REVIEW",
     multipleDevicesAndHoldersAllowedStatus: "ONE_USER_ALL_DEVICES",
@@ -222,13 +222,13 @@ export function buildLoyaltyObject(
     ready
       ? {
           id: "progress",
-          header: "Free coffee available! 🎉",
-          body: "Show this card at the counter to redeem your free coffee.",
+          header: "Free session available! 🎉",
+          body: "Show this card at game night to redeem your free session.",
         }
       : {
           id: "progress",
           header: "Your Progress",
-          body: `${left} more coffee${left > 1 ? "s" : ""} until your free coffee ☕`,
+          body: `${left} more session${left > 1 ? "s" : ""} until your free session 🎲`,
         },
   ];
   const news = activePushMsg(member);
@@ -245,7 +245,7 @@ export function buildLoyaltyObject(
       balance: { string: `${displayStamps(points, goal)}/${goal}` },
     },
     secondaryLoyaltyPoints: {
-      label: "Free coffees",
+      label: "Free sessions",
       balance: { int: rewards },
     },
     // Same QR as the Apple pass: the staff scan lands on /m/[id] (PIN-protected).

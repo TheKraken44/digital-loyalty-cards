@@ -11,7 +11,7 @@ function loyalty(points: number, goal: number) {
   const cycle = ((points % goal) + goal) % goal;
   const rewards = Math.floor(Math.max(0, points) / goal);
   const ready = rewards > 0;
-  // Full card (9/9) while a free coffee is waiting, like both wallet cards.
+  // Full card (9/9) while a free session is waiting, like both wallet cards.
   return { shown: ready ? goal : cycle, rewards, ready, reste: goal - cycle };
 }
 
@@ -47,7 +47,7 @@ export default function MemberActions({
       const data = await res.json().catch(() => null);
       if (res.ok && typeof data?.points === "number") {
         setPoints(data.points);
-        // Refresh the server-rendered parts (total coffees, history).
+        // Refresh the server-rendered parts (total sessions, history).
         router.refresh();
       } else setPoints(prev); // failure → roll back
     } catch {
@@ -67,26 +67,26 @@ export default function MemberActions({
         </div>
         <Stamps points={points} goal={goal} />
         {ready
-          ? <div className="note ok" style={{ textAlign: "center" }}>🎉 Reward available · {rewards} free coffee{rewards > 1 ? "s" : ""} to give</div>
-          : <p className="page-sub" style={{ textAlign: "center" }}>{reste} more coffee{reste > 1 ? "s" : ""} until a free coffee</p>}
+          ? <div className="note ok" style={{ textAlign: "center" }}>🎉 Reward available · {rewards} free session{rewards > 1 ? "s" : ""} to give</div>
+          : <p className="page-sub" style={{ textAlign: "center" }}>{reste} more session{reste > 1 ? "s" : ""} until a free session</p>}
       </div>
 
       <div className="panel">
         <div className="qty-adder">
           <div className="qty-stepper">
-            <button type="button" className="qty-btn" onClick={() => setQty((v) => clamp(v - 1))} aria-label="One less coffee">−</button>
+            <button type="button" className="qty-btn" onClick={() => setQty((v) => clamp(v - 1))} aria-label="One less session">−</button>
             <input
               type="number" min={1} max={100} value={qty}
               onChange={(e) => setQty(clamp(parseInt(e.target.value, 10) || 1))}
-              className="qty-input" aria-label="Number of coffees bought"
+              className="qty-input" aria-label="Number of sessions attended"
             />
-            <button type="button" className="qty-btn" onClick={() => setQty((v) => clamp(v + 1))} aria-label="One more coffee">+</button>
+            <button type="button" className="qty-btn" onClick={() => setQty((v) => clamp(v + 1))} aria-label="One more session">+</button>
           </div>
           <button
             type="button" className="s-btn-full qty-submit" disabled={busy}
             onClick={() => send({ op: "add", n: String(qty) }, points + qty)}
           >
-            +{qty} stamp{qty > 1 ? "s" : ""} · {qty} coffee{qty > 1 ? "s" : ""} bought ☕
+            +{qty} stamp{qty > 1 ? "s" : ""} · {qty} session{qty > 1 ? "s" : ""} attended 🎲
           </button>
         </div>
 
@@ -95,7 +95,7 @@ export default function MemberActions({
             type="button" className="s-btn-full s-green" style={{ marginTop: 10 }} disabled={busy}
             onClick={() => send({ op: "claim" }, points - goal)}
           >
-            Redeem free coffee 🎉
+            Redeem free session 🎉
           </button>
         )}
 

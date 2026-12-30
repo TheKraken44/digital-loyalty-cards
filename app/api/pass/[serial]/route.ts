@@ -42,7 +42,7 @@ export async function GET(req: NextRequest, ctx: { params: Promise<{ serial: str
       status: 200,
       headers: {
         "Content-Type": "application/vnd.apple.pkpass",
-        "Content-Disposition": `attachment; filename="coffee-loyalty-${serial}.pkpass"`,
+        "Content-Disposition": `attachment; filename="bgej-loyalty-${serial}.pkpass"`,
         "Cache-Control": "no-store",
       },
     });

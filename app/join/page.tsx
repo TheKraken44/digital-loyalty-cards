@@ -16,10 +16,10 @@ export default async function Join({ searchParams }: { searchParams: Promise<{ e
   const s = await getSettings();
   return (
     <div className="card">
-      <h1>☕ Welcome!</h1>
+      <h1>🎲 Welcome!</h1>
       <h2>{s.resto_name} · Loyalty Card</h2>
       <p className="muted" style={{ margin: "4px 0 16px" }}>
-        Buy {s.goal} coffees, get the {s.goal + 1}th <strong>free</strong>.
+        Attend {s.goal} sessions, get the {s.goal + 1}th <strong>free</strong>.
       </p>
       {error && (
         <p role="alert" style={{ color: "#ff9b9b", fontSize: 14, margin: "0 0 12px" }}>

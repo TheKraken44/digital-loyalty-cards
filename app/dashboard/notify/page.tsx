@@ -29,7 +29,7 @@ export default async function Notify({ searchParams }: { searchParams: Promise<{
       <div className="panel">
         <div className="panel-title">New campaign</div>
         <form action="/api/admin/broadcast" method="POST">
-          <textarea name="message" maxLength={120} required rows={3} placeholder="Today only: 20% off all lattes ☕ (max 120 characters)" />
+          <textarea name="message" maxLength={120} required rows={3} placeholder="Game night this Friday at 21:00 🎲 (max 120 characters)" />
           <div className="seg-opts">
             {SEGMENTS.map((s, i) => (
               <label key={s} className="seg-opt">

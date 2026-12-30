@@ -66,7 +66,7 @@ function shopLocation(s: Settings) {
     {
       latitude: lat,
       longitude: lng,
-      relevantText: `☕ Welcome to ${s.resto_name}! Show your loyalty card.`,
+      relevantText: `🎲 Welcome to ${s.resto_name}! Show your loyalty card.`,
     },
   ];
 }
@@ -83,8 +83,8 @@ export function buildPassJson(member: Member, baseUrl: string, s: Settings) {
   // Lock-screen notification on +1 (carried by the front "news" field whose
   // value changes): countdown, or reward reached.
   const notifMsg = ready
-    ? "You've earned a free coffee! 🎉"
-    : `${left} more coffee${left > 1 ? "s" : ""} until your free coffee ☕`;
+    ? "You've earned a free session! 🎉"
+    : `${left} more session${left > 1 ? "s" : ""} until your free session 🎲`;
 
   // ---- Targeted message (broadcast), per customer (member.push_msg) ----
   // IMPORTANT: lock-screen notifications only fire when the VALUE of a FRONT
@@ -93,7 +93,7 @@ export function buildPassJson(member: Member, baseUrl: string, s: Settings) {
   // changeMessage "%@". The back shows the full text WITHOUT changeMessage
   // (no double notification).
   const msg = activePushMsg(member);
-  const offerBack = msg ?? `Thank you for your loyalty at ${s.resto_name} ☕`;
+  const offerBack = msg ?? `Thank you for your loyalty at ${s.resto_name} 🎲`;
   const newsFront = msg ?? notifMsg;
 
   // Back of the card: current offer → Google review → hours → address →
@@ -126,7 +126,7 @@ export function buildPassJson(member: Member, baseUrl: string, s: Settings) {
   backFields.push({
     key: "regle",
     label: "Loyalty program",
-    value: `Every coffee you buy earns a stamp ☕\nCollect ${goal} stamps and your next coffee is free!`,
+    value: `Every game session earns a stamp 🎲\nCollect ${goal} stamps and your next session is free!`,
   });
 
   return {
@@ -137,9 +137,9 @@ export function buildPassJson(member: Member, baseUrl: string, s: Settings) {
     serialNumber: member.serial,
     description: `${s.resto_name} loyalty card`,
     logoText: s.resto_name,
-    foregroundColor: "rgb(245, 236, 222)",
-    backgroundColor: ready ? "rgb(28, 64, 36)" : "rgb(59, 36, 22)",
-    labelColor: "rgb(214, 170, 120)",
+    foregroundColor: "rgb(245, 240, 232)",
+    backgroundColor: ready ? "rgb(28, 64, 36)" : "rgb(56, 32, 79)",
+    labelColor: "rgb(169, 139, 201)",
     webServiceURL: `${baseUrl}/api/wallet`,
     // Per-card secret token; falls back to the legacy token (padded serial)
     // before migration. See lib/cardAuth.ts for the server-side soft rotation.
@@ -161,7 +161,7 @@ export function buildPassJson(member: Member, baseUrl: string, s: Settings) {
         {
           key: "reste",
           label: "TO GO",
-          value: ready ? "Free coffee 🎉" : `${left} coffee${left > 1 ? "s" : ""}`,
+          value: ready ? "Free session 🎉" : `${left} session${left > 1 ? "s" : ""}`,
           textAlignment: "PKTextAlignmentRight",
         },
       ],

@@ -107,8 +107,8 @@ export default function AppShell({ children, shopName }: { children: React.React
         <header className="topbar">
           <span className="topbar-title">Staff area</span>
           <div className="topbar-right">
-            <span className="topbar-badge">Loyalty · 9 stamps = free coffee</span>
-            <span className="topbar-avatar" title="Manager">☕</span>
+            <span className="topbar-badge">Loyalty · 9 stamps = free session</span>
+            <span className="topbar-avatar" title="Manager">🎲</span>
           </div>
         </header>
         <main className="app-content">{children}</main>
