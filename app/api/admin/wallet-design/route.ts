@@ -22,6 +22,9 @@ export async function POST(req: NextRequest) {
     title: String(f.get("title") || "").trim().slice(0, 40) || null,
     how_text: String(f.get("how_text") || "").trim().slice(0, 300) || null,
     logo_url: old.logo_url ?? null,
+    accent: /^#[0-9a-fA-F]{6}$/.test(String(f.get("accent"))) ? String(f.get("accent")) : null,
+    layout: String(f.get("layout") || "rows"),
+    pattern: String(f.get("pattern") || "none"),
     hero_url: f.get("remove_hero") ? null : old.hero_url ?? null,
   };
 

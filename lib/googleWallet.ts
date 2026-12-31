@@ -263,7 +263,7 @@ export function buildLoyaltyObject(
     // Stamp grid. The URL changes with the count and the design, so Google reloads it.
     heroImage: {
       sourceUri: {
-        uri: `${base}/api/stamps?n=${displayStamps(points, goal)}&v=${encodeURIComponent(`${d.color ?? ""}|${d.hero_url?.split("/").pop() ?? ""}`)}`,
+        uri: `${base}/api/stamps?n=${displayStamps(points, goal)}&v=${encodeURIComponent(`${d.color ?? ""}|${d.accent ?? ""}|${d.layout ?? ""}|${d.pattern ?? ""}|${d.hero_url?.split("/").pop() ?? ""}`)}`,
       },
     },
   };

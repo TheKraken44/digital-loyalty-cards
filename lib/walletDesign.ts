@@ -1,6 +1,6 @@
 import { supabaseAdmin } from "./supabase";
 
-export type Design = { color?: string | null; title?: string | null; how_text?: string | null; logo_url?: string | null; hero_url?: string | null };
+export type Design = { color?: string | null; title?: string | null; how_text?: string | null; logo_url?: string | null; hero_url?: string | null; layout?: string | null; pattern?: string | null; accent?: string | null };
 
 export async function loadDesign(): Promise<Design> {
   try {
