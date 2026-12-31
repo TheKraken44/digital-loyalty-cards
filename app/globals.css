@@ -720,3 +720,23 @@ a.row-item { text-decoration: none; color: inherit; }
 }
 
 [dir="rtl"] .date-ph { left: auto; right: 14px; }
+
+/* ---- Phones: the sidebar is a hidden drawer opened from the top button ---- */
+.app-shell .menu-btn, .menu-shade { display: none; }
+@media (max-width: 760px) {
+  .app-shell .menu-btn {
+    display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; flex: none;
+    padding: 0; font-size: 20px; border-radius: 10px; background: transparent;
+    border: 1px solid var(--s-line); color: var(--s-ink); box-shadow: none;
+  }
+  .app-shell .sidebar, .app-shell .sidebar:hover {
+    position: fixed; top: 0; bottom: 0; left: 0; z-index: 50; width: 240px;
+    overflow-y: auto; transform: translateX(-100%); transition: transform .22s ease;
+  }
+  .app-shell .sidebar.open { transform: none; }
+  .app-shell .sidebar .side-name, .app-shell .sidebar .side-label { opacity: 1; pointer-events: auto; }
+  .menu-shade { display: block; position: fixed; inset: 0; z-index: 40; background: rgba(0,0,0,.45); }
+  .app-shell .topbar { padding: 0 14px; }
+  .app-shell .topbar-badge { display: none; }
+  .app-shell .app-content { padding: 16px; }
+}

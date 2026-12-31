@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { type ReactNode } from "react";
+import { type ReactNode, useEffect, useState } from "react";
 
 function Svg({ children }: { children: ReactNode }) {
   return (
@@ -31,6 +31,11 @@ const ICON = {
   scan: (
     <Svg>
       <path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M4 12h16" />
+    </Svg>
+  ),
+  card: (
+    <Svg>
+      <path d="M3 6h18v12H3zM3 10h18M7 14h4" />
     </Svg>
   ),
   users: (
@@ -76,16 +81,19 @@ const TABS = [
   { href: "/dashboard/notify", label: "Notifications", icon: ICON.bell },
   { href: "/dashboard/stats", label: "Statistics", icon: ICON.chart },
   { href: "/dashboard/staff", label: "Staff", icon: ICON.users },
-  { href: "/dashboard/design", label: "Card design", icon: ICON.gear },
+  { href: "/dashboard/design", label: "Card design", icon: ICON.card },
   { href: "/dashboard/settings", label: "Settings", icon: ICON.gear },
 ];
 
 export default function AppShell({ children, shopName, isAdmin }: { children: React.ReactNode; shopName: string; isAdmin: boolean }) {
   const path = usePathname();
+  const [open, setOpen] = useState(false);
+  useEffect(() => setOpen(false), [path]); // close the drawer after navigating
 
   return (
     <div className="app-shell">
-      <aside className="sidebar">
+      {open && <div className="menu-shade" onClick={() => setOpen(false)} />}
+      <aside className={`sidebar ${open ? "open" : ""}`}>
         <div className="side-brand" title={shopName}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/logo.png" alt={shopName} className="side-logo-img" />
@@ -113,6 +121,7 @@ export default function AppShell({ children, shopName, isAdmin }: { children: Re
 
       <div className="app-main">
         <header className="topbar">
+          <button type="button" className="menu-btn" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(true)}>☰</button>
           <span className="topbar-title">Staff area</span>
           <div className="topbar-right">
             <span className="topbar-badge">Loyalty · 9 stamps = free session</span>
