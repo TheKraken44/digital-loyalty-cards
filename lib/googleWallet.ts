@@ -1,3 +1,4 @@
+import { loadDesign, type Design } from "./walletDesign";
 /*
  * Google Wallet loyalty card — server-only.
  *
@@ -174,13 +175,13 @@ function logoUri(cfg: GoogleWalletConfig, base: string): string {
   return cfg.logoUrl || `${base}/logo.png`;
 }
 
-export function buildLoyaltyClass(cfg: GoogleWalletConfig, s: Settings, base: string): LoyaltyClass {
+export function buildLoyaltyClass(cfg: GoogleWalletConfig, s: Settings, base: string, d: Design = {}): LoyaltyClass {
   const goal = s.goal || 9;
   const modules: walletobjects_v1.Schema$TextModuleData[] = [
     {
       id: "rules",
       header: "كيفاش خدامة",
-      body: `خود طابع فكل حصة. حضر ${goal} حصص والحصة الجاية فابور!`,
+      body: d.how_text || `خود طابع فكل حصة. حضر ${goal} حصص والحصة الجاية فابور!`,
     },
   ];
   if (s.hours) modules.push({ id: "hours", header: "الأوقات", body: s.hours });
@@ -190,12 +191,14 @@ export function buildLoyaltyClass(cfg: GoogleWalletConfig, s: Settings, base: st
   return {
     id: classId(cfg),
     issuerName: s.resto_name,
-    programName: `كارط الوفاء ${s.resto_name}`,
+    programName: d.title || `كارط الوفاء ${s.resto_name}`,
     programLogo: {
-      sourceUri: { uri: logoUri(cfg, base) },
+      sourceUri: { uri: d.logo_url || logoUri(cfg, base) },
       contentDescription: { defaultValue: { language: "ar", value: `${s.resto_name} logo` } },
     },
-    hexBackgroundColor: "#38204F",
+    hexBackgroundColor: d.color || "#38204F",
+    // null removes a banner that was set earlier.
+    heroImage: d.hero_url ? { sourceUri: { uri: d.hero_url } } : (null as unknown as undefined),
     // Same as the reference: classes are created/updated as UNDER_REVIEW.
     reviewStatus: "UNDER_REVIEW",
     multipleDevicesAndHoldersAllowedStatus: "ONE_USER_ALL_DEVICES",
@@ -275,7 +278,7 @@ export async function ensureClass(
   const id = classId(cfg);
   if (!opts.force && classReady === id) return "cached";
   const api = client(cfg);
-  const body = buildLoyaltyClass(cfg, s, base);
+  const body = buildLoyaltyClass(cfg, s, base, await loadDesign());
 
   let exists = true;
   try {
@@ -285,7 +288,7 @@ export async function ensureClass(
     exists = false;
   }
   if (exists) await withRetry(() => api.loyaltyclass.patch({ resourceId: id, requestBody: body }));
-  else await withRetry(() => api.loyaltyclass.insert({ requestBody: body }));
+  else await withRetry(() => api.loyaltyclass.insert({ requestBody: { ...body, heroImage: body.heroImage ?? undefined } }));
   classReady = id;
   return exists ? "patched" : "inserted";
 }

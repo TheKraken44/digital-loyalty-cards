@@ -76,6 +76,7 @@ const TABS = [
   { href: "/dashboard/notify", label: "Notifications", icon: ICON.bell },
   { href: "/dashboard/stats", label: "Statistics", icon: ICON.chart },
   { href: "/dashboard/staff", label: "Staff", icon: ICON.users },
+  { href: "/dashboard/design", label: "Card design", icon: ICON.gear },
   { href: "/dashboard/settings", label: "Settings", icon: ICON.gear },
 ];
 
