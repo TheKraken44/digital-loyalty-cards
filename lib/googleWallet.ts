@@ -213,7 +213,8 @@ export function buildLoyaltyObject(
   cfg: GoogleWalletConfig,
   member: Member,
   s: Settings,
-  base: string
+  base: string,
+  d: Design = {}
 ): LoyaltyObject {
   const goal = s.goal || 9;
   const points = member.points ?? 0;
@@ -259,6 +260,12 @@ export function buildLoyaltyObject(
       alternateText: `العضو ${member.serial}`,
     },
     textModulesData: modules,
+    // Stamp grid. The URL changes with the count and the design, so Google reloads it.
+    heroImage: {
+      sourceUri: {
+        uri: `${base}/api/stamps?n=${displayStamps(points, goal)}&v=${encodeURIComponent(`${d.color ?? ""}|${d.hero_url?.split("/").pop() ?? ""}`)}`,
+      },
+    },
   };
 }
 
@@ -302,7 +309,7 @@ export async function upsertObject(
   const cfg = googleWalletConfig();
   if (!cfg) throw new Error("Google Wallet is not configured");
   const api = client(cfg);
-  const body = buildLoyaltyObject(cfg, member, s, base);
+  const body = buildLoyaltyObject(cfg, member, s, base, await loadDesign());
   try {
     await withRetry(() => api.loyaltyobject.patch({ resourceId: body.id!, requestBody: body }));
     return "patched";
@@ -380,7 +387,7 @@ export async function syncMember(id: string, base: string): Promise<SyncResult> 
     // No Google card requested for this member yet: nothing to update.
     if (!member?.google_object_id) return "skipped";
     const s = await getSettings().catch(() => DEFAULT_SETTINGS);
-    const body = buildLoyaltyObject(cfg, member as Member, s, base);
+    const body = buildLoyaltyObject(cfg, member as Member, s, base, await loadDesign());
     try {
       await withRetry(() =>
         client(cfg).loyaltyobject.patch({ resourceId: body.id!, requestBody: body })

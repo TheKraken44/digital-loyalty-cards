@@ -2,11 +2,12 @@ import { NextRequest, NextResponse } from "next/server";
 import { supabaseAdmin } from "@/lib/supabase";
 import { currentActor } from "@/lib/currentActor";
 import { loadDesign, type Design } from "@/lib/walletDesign";
-import { ensureClass } from "@/lib/googleWallet";
+import { ensureClass, syncMember } from "@/lib/googleWallet";
 import { getSettings } from "@/lib/settings";
 import { baseUrl } from "@/lib/url";
 
 export const runtime = "nodejs";
+export const maxDuration = 60;
 
 export async function POST(req: NextRequest) {
   if ((await currentActor())?.role !== "admin") return NextResponse.json({ error: "Forbidden" }, { status: 403 });
@@ -38,7 +39,11 @@ export async function POST(req: NextRequest) {
   const { error } = await db.from("wallet_design").upsert(next);
   if (error) return back("error");
   try {
-    await ensureClass(await getSettings(), await baseUrl(), { force: true });
+    const base = await baseUrl();
+    await ensureClass(await getSettings(), base, { force: true });
+    const { data } = await db.from("members").select("id").not("google_object_id", "is", null);
+    const ids = (data ?? []).map((m) => m.id as string);
+    for (let i = 0; i < ids.length; i += 10) await Promise.all(ids.slice(i, i + 10).map((id) => syncMember(id, base)));
   } catch (err) {
     console.error("[DESIGN] Google update failed", err);
     return back("google");

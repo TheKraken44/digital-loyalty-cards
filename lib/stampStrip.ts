@@ -110,3 +110,18 @@ export async function stampStrips(
   ]);
   return { "strip.png": s1, "strip@2x.png": s2, "strip@3x.png": s3 };
 }
+
+// Google Wallet banner (1032×336): the stamp grid over the card colour or banner.
+export async function stampHero(filled: number, goal: number, color: string, bannerUrl?: string | null): Promise<Buffer> {
+  const grid = await sharp(Buffer.from(buildSvg(filled, goal, 2.33))).png().toBuffer();
+  let base = sharp({ create: { width: 1032, height: 336, channels: 4, background: color } });
+  if (bannerUrl) {
+    try {
+      const res = await fetch(bannerUrl);
+      if (res.ok) base = sharp(Buffer.from(await res.arrayBuffer())).resize(1032, 336, { fit: "cover" });
+    } catch {
+      // keep the plain colour
+    }
+  }
+  return base.composite([{ input: grid, gravity: "center" }]).png().toBuffer();
+}
