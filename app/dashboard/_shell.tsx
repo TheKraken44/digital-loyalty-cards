@@ -28,6 +28,11 @@ const ICON = {
       <path d="M9 21v-6h6v6" />
     </Svg>
   ),
+  scan: (
+    <Svg>
+      <path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M4 12h16" />
+    </Svg>
+  ),
   users: (
     <Svg>
       <path d="M16 19v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 17.5V19" />
@@ -66,6 +71,7 @@ const ICON = {
 
 const TABS = [
   { href: "/dashboard", label: "Home", icon: ICON.home },
+  { href: "/dashboard/scan", label: "Scan", icon: ICON.scan },
   { href: "/dashboard/members", label: "Members", icon: ICON.users },
   { href: "/dashboard/notify", label: "Notifications", icon: ICON.bell },
   { href: "/dashboard/stats", label: "Statistics", icon: ICON.chart },
@@ -86,7 +92,7 @@ export default function AppShell({ children, shopName, isAdmin }: { children: Re
         </div>
 
         <nav className="side-nav">
-          {TABS.filter((t) => isAdmin || t.href === "/dashboard/members").map((t) => {
+          {TABS.filter((t) => isAdmin || t.href === "/dashboard/members" || t.href === "/dashboard/scan").map((t) => {
             const active = t.href === "/dashboard" ? path === t.href : path.startsWith(t.href);
             return (
               <Link key={t.href} href={t.href} className={`side-link ${active ? "active" : ""}`} title={t.label}>

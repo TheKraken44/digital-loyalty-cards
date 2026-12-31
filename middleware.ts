@@ -12,7 +12,7 @@ export async function middleware(req: NextRequest) {
   if (actor) {
     // Staff: member pages and member actions only.
     const p = req.nextUrl.pathname;
-    if (p.startsWith("/m/") || p === "/dashboard/members" || p.startsWith("/api/admin/member/")) return NextResponse.next();
+    if (p.startsWith("/m/") || p === "/dashboard/members" || p === "/dashboard/scan" || p.startsWith("/api/admin/member/")) return NextResponse.next();
     if (p.startsWith("/api/")) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
     return NextResponse.redirect(new URL("/dashboard/members", req.url));
   }
